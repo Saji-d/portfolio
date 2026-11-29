@@ -30,8 +30,8 @@ export const WHOAMI_ROLES: string[] = [
 export const WHOAMI_LINKS = [
   {
     label: "email",
-    value: "sajidsajidurrahman99@gmail.com",
-    href: "mailto:sajidsajidurrahman99@gmail.com",
+    value: "sajid.stem@gmail.com",
+    href: "mailto:sajid.stem@gmail.com",
   },
   {
     label: "github",

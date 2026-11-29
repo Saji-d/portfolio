@@ -4,7 +4,7 @@ export const SITE = {
   role: "Full-Stack Software Engineer | AI/ML",
   tagline:
     "I build full-stack software and production AI/ML pipelines that are fast, reliable and worth trusting.",
-  email: "sajidsajidurrahman99@gmail.com",
+  email: "sajid.stem@gmail.com",
   phone: "+8801954832959",
   phoneHref: "+8801954832959",
   location: "Dhaka, Bangladesh",
