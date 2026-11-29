@@ -233,7 +233,7 @@ export const projects: Project[] = [
     name: "ZENJI Storefront",
     tagline: "Anime streetwear storefront with quick view, a cart drawer with shipping meter, a saved wishlist and a campaign-style homepage.",
     summary:
-      "A limited-drop shopping experience on React 19, strict TypeScript and Vite: ten designs with quick view and size picking, a cart drawer and page with a free-shipping meter, a persisted wishlist and a Vitest suite plus axe-core accessibility scans. Built as a frontend technical assessment.",
+      "A limited-drop shopping experience on React 19, strict TypeScript and Vite: ten designs with quick view and size picking, a cart drawer and page with a free-shipping meter, a persisted wishlist and a Vitest suite plus axe-core accessibility scans.",
     role: "Frontend Engineer",
     status: "COMPLETE",
     category: "Web",
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     name: "Doctor Tracker",
     tagline: "Admin console for managing doctors and patients, with search, filters, pagination and an analytics dashboard.",
     summary:
-      "A Next.js frontend (TanStack Query) over a TypeScript Express API on MongoDB Atlas: doctor and patient CRUD, URL-synced search, filters and pagination, patient reassignment, a Recharts analytics dashboard, rate-limited JWT cookie auth and Jest + Supertest integration tests. Built for a full-stack take-home task.",
+      "A Next.js frontend (TanStack Query) over a TypeScript Express API on MongoDB Atlas: doctor and patient CRUD, URL-synced search, filters and pagination, patient reassignment, a Recharts analytics dashboard, rate-limited JWT cookie auth and Jest + Supertest integration tests.",
     role: "Full-stack Engineer",
     status: "COMPLETE",
     category: "Mini Project",
@@ -279,7 +279,7 @@ export const projects: Project[] = [
   {
     slug: "mini-kanban-board",
     name: "Mini Kanban Board",
-    tagline: "Multi-user Kanban board with owner, editor and viewer roles and drag-and-drop task ordering, built as an assessment.",
+    tagline: "Multi-user Kanban board with owner, editor and viewer roles and drag-and-drop task ordering.",
     summary:
       "A NestJS + Prisma + PostgreSQL API with a Next.js 14 frontend: boards shared under a three-role RBAC model enforced at the route-guard and service layers, drag-and-drop task reordering with float-midpoint positions and row-locked moves and 40 unit + e2e tests.",
     role: "Full-stack Engineer",
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     name: "ByteSpace",
     tagline: "Pixel-faithful recreation of a course-platform landing page from Figma, with live course search and login pages.",
     summary:
-      "A responsive Next.js recreation of an online-learning landing page: hero with live course search, topic-chip filtering driven by shareable URL params, course and category grids, testimonials and bonus login and register pages, statically prerendered with Tailwind CSS v4 design tokens. Built as a frontend technical assessment from a Figma design.",
+      "A responsive Next.js recreation of an online-learning landing page: hero with live course search, topic-chip filtering driven by shareable URL params, course and category grids, testimonials and login and register pages, statically prerendered with Tailwind CSS v4 design tokens. Built from a Figma design.",
     role: "Frontend Engineer",
     status: "COMPLETE",
     category: "Web",
@@ -419,7 +419,7 @@ export const projects: Project[] = [
     name: "Employee & Family Registry",
     tagline: "Employee registry with spouse and children records, fast search and one-click PDF exports from an ASP.NET Core API.",
     summary:
-      "An employee registry with spouse and children records, case-insensitive search across name, NID and department and QuestPDF-generated CV and list exports, one ASP.NET Core API serving a React workspace. Built as a technical assessment.",
+      "An employee registry with spouse and children records, case-insensitive search across name, NID and department and QuestPDF-generated CV and list exports, one ASP.NET Core API serving a React workspace.",
     role: "Full-stack Engineer",
     status: "COMPLETE",
     category: "Web",

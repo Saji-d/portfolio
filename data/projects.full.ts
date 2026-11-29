@@ -754,7 +754,7 @@ try {
     name: "Doctor Tracker",
     tagline: "Admin console for managing doctors and patients, with search, filters, pagination and an analytics dashboard.",
     summary:
-      "A Next.js frontend (TanStack Query) over a TypeScript Express API on MongoDB Atlas: doctor and patient CRUD, URL-synced search, filters and pagination, patient reassignment, a Recharts analytics dashboard, rate-limited JWT cookie auth and Jest + Supertest integration tests. Built for a full-stack take-home task.",
+      "A Next.js frontend (TanStack Query) over a TypeScript Express API on MongoDB Atlas: doctor and patient CRUD, URL-synced search, filters and pagination, patient reassignment, a Recharts analytics dashboard, rate-limited JWT cookie auth and Jest + Supertest integration tests.",
     role: "Full-stack Engineer",
     status: "COMPLETE",
     category: "Mini Project",
@@ -784,7 +784,7 @@ try {
   {
     slug: "mini-kanban-board",
     name: "Mini Kanban Board",
-    tagline: "Multi-user Kanban board with owner, editor and viewer roles and drag-and-drop task ordering, built as an assessment.",
+    tagline: "Multi-user Kanban board with owner, editor and viewer roles and drag-and-drop task ordering.",
     summary:
       "A NestJS + Prisma + PostgreSQL API with a Next.js 14 frontend: boards shared under a three-role RBAC model enforced at the route-guard and service layers, drag-and-drop task reordering with float-midpoint positions and row-locked moves and 40 unit + e2e tests.",
     role: "Full-stack Engineer",
@@ -817,7 +817,7 @@ try {
     name: "ByteSpace",
     tagline: "Pixel-faithful recreation of a course-platform landing page from Figma, with live course search and login pages.",
     summary:
-      "A responsive Next.js recreation of an online-learning landing page: hero with live course search, topic-chip filtering driven by shareable URL params, course and category grids, testimonials and bonus login and register pages, statically prerendered with Tailwind CSS v4 design tokens.",
+      "A responsive Next.js recreation of an online-learning landing page: hero with live course search, topic-chip filtering driven by shareable URL params, course and category grids, testimonials and login and register pages, statically prerendered with Tailwind CSS v4 design tokens.",
     role: "Frontend Engineer",
     status: "COMPLETE",
     category: "Web",
