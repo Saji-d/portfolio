@@ -5,6 +5,8 @@
 export interface ExperienceEntry {
   id: string;
   org: string;
+  /** Company website, linked from the logo and name. */
+  url: string;
   /** Shorter org name for tight UI. */
   shortOrg?: string;
   role: string;
@@ -31,6 +33,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     id: "lumifi",
     logo: { src: "/images/logos/lumifi.svg", alt: "Lumifi Solutions logo", width: 64, height: 64 },
     org: "Lumifi Solutions",
+    url: "https://www.lumifisolutions.com/",
     role: "Full-Stack Developer",
     period: "Nov 2026 - Present",
     location: "Sydney, Australia · Remote",
@@ -55,6 +58,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     id: "remoteintegrity",
     logo: { src: "/images/logos/remoteintegrity.png", alt: "RemoteIntegrity logo", width: 192, height: 192, onLight: true },
     org: "RemoteIntegrity LLC",
+    url: "https://remoteintegrity.com/",
     shortOrg: "RemoteIntegrity",
     role: "Full-Stack Developer",
     period: "Oct 2026 - Present",
@@ -78,6 +82,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     id: "ledgercross",
     logo: { src: "/images/logos/ledgercross.svg", alt: "Ledgercross logo", width: 2048, height: 2048 },
     org: "Ledgercross",
+    url: "https://www.ledgercross.com/",
     role: "Software Developer",
     period: "May 2026 - Sep 2026",
     location: "Dhaka, Bangladesh · On-site",
@@ -100,6 +105,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     id: "bss",
     logo: { src: "/images/logos/bss.webp", alt: "Bangladesh Software Solution logo", width: 192, height: 192, onLight: true },
     org: "Bangladesh Software Solution (BSS)",
+    url: "https://bssoln.com/",
     shortOrg: "Bangladesh Software Solution",
     role: "Software Engineer Intern",
     period: "Feb 2026 - Apr 2026",

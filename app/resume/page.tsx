@@ -78,7 +78,11 @@ export default function ResumePage() {
                 {resume.experience.map((exp) => (
                   <div key={exp.org}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold text-text-primary text-xs sm:text-sm">{exp.org}</h3>
+                      <h3 className="font-semibold text-text-primary text-xs sm:text-sm">
+                        <a href={exp.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          {exp.org}
+                        </a>
+                      </h3>
                       <span className="font-mono text-[0.6875rem] text-text-muted">{exp.period}</span>
                     </div>
                     <p className="font-mono text-xs text-accent">

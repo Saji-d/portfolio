@@ -4,6 +4,8 @@ export interface TimelineEntry {
   period: string;
   title: string;
   org: string;
+  url?: string;
+  logo?: { src: string; alt: string; width: number; height: number; onLight?: boolean };
   location?: string;
   type: "career" | "education" | "honor" | "leadership";
   points: string[];
@@ -16,6 +18,8 @@ export const timeline: TimelineEntry[] = [
       period: e.period,
       title: e.role,
       org: e.org,
+      url: e.url,
+      logo: e.logo,
       location: e.location,
       type: "career",
       current: e.current || undefined,

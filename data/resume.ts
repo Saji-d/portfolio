@@ -5,6 +5,7 @@ export const resume = {
     "Full-Stack Developer and AI engineer building production web, mobile and voice-AI systems for teams in Australia and the US from Dhaka. Currently a Full-Stack Developer at Lumifi Solutions, with an ongoing contract at RemoteIntegrity.",
   experience: EXPERIENCE.map((e) => ({
     org: e.org,
+    url: e.url,
     location: e.resumeLocation,
     role: e.tag === "Contract" ? `${e.role} (Contract)` : e.role,
     period: e.period,

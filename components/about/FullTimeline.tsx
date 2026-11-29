@@ -31,7 +31,28 @@ export default function FullTimeline() {
                 {entry.title}
               </h3>
               <p className="mt-0.5 font-mono text-xs text-text-muted">
-                {entry.org}
+                {entry.url ? (
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 align-middle text-accent-hover hover:underline"
+                  >
+                    {entry.logo && (
+                      <span
+                        className={`grid h-5 w-5 place-items-center overflow-hidden rounded ${
+                          entry.logo.onLight ? "bg-white p-0.5" : "bg-surface-2"
+                        }`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={entry.logo.src} alt="" className="h-full w-full object-contain" />
+                      </span>
+                    )}
+                    {entry.org}
+                  </a>
+                ) : (
+                  entry.org
+                )}
                 {entry.location ? ` · ${entry.location}` : ""} · {entry.period}
               </p>
               <ul className="mt-3 space-y-1.5">

@@ -15,6 +15,7 @@ const experiences = EXPERIENCE.map((e) => ({
   tag: e.tag,
   current: e.current,
   logo: e.logo,
+  url: e.url,
 }));
 
 export default function ExperienceTimeline() {
@@ -131,7 +132,11 @@ export default function ExperienceTimeline() {
 
                       <div className="flex flex-1 items-start gap-4 p-4 sm:p-5">
                         {experience.logo && (
-                          <span
+                          <a
+                            href={experience.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${experience.company} website`}
                             className={`grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3 ${
                               experience.logo.onLight
                                 ? "border-white/20 bg-white p-1.5"
@@ -146,10 +151,19 @@ export default function ExperienceTimeline() {
                               height={experience.logo.height}
                               className="h-full w-full object-contain"
                             />
-                          </span>
+                          </a>
                         )}
                         <div className="min-w-0">
-                          <h3 className="card-title-xl">{experience.company}</h3>
+                          <h3 className="card-title-xl">
+                            <a
+                              href={experience.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-accent-hover hover:underline"
+                            >
+                              {experience.company}
+                            </a>
+                          </h3>
                           <p className="mt-0.5 font-mono text-sm font-medium text-accent-hover">
                             {experience.position}
                           </p>
