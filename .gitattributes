@@ -1,5 +1,0 @@
-# Third-party AI tool skills: keep them out of GitHub language stats.
-.agents/** linguist-vendored
-.claude/** linguist-vendored
-.github/skills/** linguist-vendored
-.codex/** linguist-vendored

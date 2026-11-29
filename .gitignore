@@ -53,3 +53,8 @@ next-env.d.ts
 
 # local development research notes (not part of the project)
 /.portfolio-analysis/
+
+# local AI tool skills (not part of the project)
+/.agents/skills/
+/.claude/skills/
+/.github/skills/
