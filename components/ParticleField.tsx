@@ -79,6 +79,7 @@ const INDIGO = [129, 140, 248] as const;
 const ELECTRIC_BLUE = [96, 165, 250] as const;
 const CYAN = [34, 211, 238] as const;
 const VIOLET = [168, 85, 247] as const;
+const STAR_COLORS: readonly (readonly [number, number, number])[] = [WHITE, BONE, INDIGO, ELECTRIC_BLUE, CYAN, VIOLET];
 
 /** The one coherent drift direction (normalized). Mostly to the right, gently
  *  upward - the viewer feels like they are ascending through space. Every star
@@ -276,7 +277,31 @@ export default function ParticleField() {
         ? Math.min(720, Math.max(460, Math.floor((width * height) / 500)))
         : Math.min(3600, Math.max(2100, Math.floor((width * height) / 620)));
 
-      stars = makeStars(target);
+      // grouped by colour so the fill colour changes as rarely as possible while drawing
+      stars = makeStars(target).sort((a, b) => STAR_COLORS.indexOf(a.color) - STAR_COLORS.indexOf(b.color));
+      glowSprites.clear();
+    }
+
+    /** A glowing star drawn once (with its blur) into a small sprite, then stamped each frame: same look as a
+     *  per-frame shadowBlur, at a fraction of the cost. Keyed by colour and size, rounded to a quarter pixel. */
+    const glowSprites = new Map<string, { img: HTMLCanvasElement; pad: number; size: number }>();
+    function glowSprite(color: readonly [number, number, number], size: number) {
+      const q = Math.max(0.25, Math.round(size * 4) / 4);
+      const key = `${color.join(",")}|${q}`;
+      let sp = glowSprites.get(key);
+      if (!sp) {
+        const pad = 8;
+        const img = document.createElement("canvas");
+        img.width = img.height = Math.ceil((q + pad * 2) * dpr);
+        const c = img.getContext("2d")!;
+        c.scale(dpr, dpr);
+        c.shadowBlur = 4; // as before: shadowBlur ignores the transform, so this is 4 canvas pixels
+        c.shadowColor = c.fillStyle = `rgb(${color.join(",")})`;
+        c.fillRect(pad, pad, q, q);
+        sp = { img, pad, size: q };
+        glowSprites.set(key, sp);
+      }
+      return sp;
     }
 
     function starAlpha(s: Star, staticFrame: boolean): number {
@@ -287,21 +312,24 @@ export default function ParticleField() {
 
     function drawStars(staticFrame: boolean) {
       ctx.shadowBlur = 0;
+      let current: readonly [number, number, number] | null = null;
       for (const s of stars) {
         if (s.glow) continue;
-        const a = starAlpha(s, staticFrame).toFixed(3);
-        ctx.fillStyle = `rgba(${s.color.join(",")}, ${a})`;
+        if (s.color !== current) {
+          current = s.color;
+          ctx.fillStyle = `rgb(${s.color.join(",")})`;
+        }
+        ctx.globalAlpha = starAlpha(s, staticFrame);
         ctx.fillRect(s.fx * width, s.fy * height, s.size, s.size);
       }
-      ctx.shadowBlur = 4;
       for (const s of stars) {
         if (!s.glow) continue;
-        const a = starAlpha(s, staticFrame).toFixed(3);
-        ctx.shadowColor = `rgba(${s.color.join(",")}, ${a})`;
-        ctx.fillStyle = `rgba(${s.color.join(",")}, ${a})`;
-        ctx.fillRect(s.fx * width, s.fy * height, s.size, s.size);
+        const sp = glowSprite(s.color, s.size);
+        ctx.globalAlpha = starAlpha(s, staticFrame);
+        const d = sp.size + sp.pad * 2;
+        ctx.drawImage(sp.img, s.fx * width - sp.pad, s.fy * height - sp.pad, d, d);
       }
-      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
     }
 
     function drawStatic() {
