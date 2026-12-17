@@ -45,6 +45,14 @@ export const resume = {
       ],
     },
     {
+      name: "Qualify First",
+      link: "https://qualifyfirst.com.au/",
+      stack: "Astro, React, TypeScript, Three.js, GSAP, MySQL, Tiptap, Nodemailer",
+      points: [
+        "Built the RPL facilitator website and a custom admin CMS with two-factor sign-in, a visual blog editor and retrying enquiry email, live on SiteGround Node.js.",
+      ],
+    },
+    {
       name: "VoiceCon",
       link: "https://voicecon.app/",
       stack: "Kotlin, Jetpack Compose, Fastify, Prisma, PostgreSQL, Python, PyTorch, Twilio",
