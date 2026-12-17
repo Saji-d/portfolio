@@ -66,6 +66,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "qualify-first",
+    attribution: "Lumifi Solutions",
+    repoAccess: "private",
+    name: "Qualify First",
+    tagline: "Premium RPL facilitator website with its own admin CMS, replacing a WordPress site on SiteGround with no developer needed for content changes.",
+    summary:
+      "Qualify First helps experienced Australian workers turn their work history into a nationally recognised qualification through Recognition of Prior Learning. I built the public website and a full admin dashboard behind it: qualifications, partner RTOs, salary data, blog, FAQs, contact details, media and form enquiries, all editable by non-technical staff and live on the site within seconds. It went live on qualifyfirst.com.au, replacing the old WordPress site.",
+    role: "Full-Stack Developer",
+    status: "COMPLETE",
+    category: "Professional",
+    badges: ["Production"],
+    featured: false,
+    cover: "/images/thumbnails/qualify-first-cover.webp",
+    demo: "https://qualifyfirst.com.au/",
+    caseStudy: true,
+    stack: ["Astro", "React", "TypeScript", "Three.js", "React Three Fiber", "GSAP", "Tiptap", "MySQL", "Kysely", "Nodemailer", "Tailwind CSS", "SiteGround Node.js"],
+    featuredTagline: "A live RPL facilitator website with a custom admin CMS: 146 qualifications, 20 partner RTOs, a visual blog editor and reliable enquiry email, running on SiteGround Node.js.",
+  },
+  {
     slug: "voicecon",
     attribution: "Client Project",
     repoAccess: "private",
@@ -453,6 +472,7 @@ const HOME_SLUGS = [
   "lumifi-sms",
   "world-bridge",
   "aria-erp",
+  "qualify-first",
   "voicecon",
   "invoicepilot",
   "fumak-inventory",
@@ -493,6 +513,7 @@ export const UNIVERSITY_WORK = new Set<string>([
 
 /** Who did the work, shown at the top of each case study. Unlisted projects show no ownership label. */
 export const OWNERSHIP: Record<string, string> = {
+  "qualify-first": "Solo build",
   voicecon: "Solo build",
   "fumak-inventory": "Solo build",
   casevault: "Solo build",

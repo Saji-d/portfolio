@@ -44,6 +44,70 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "qualify-first",
+    attribution: "Lumifi Solutions",
+    repoAccess: "private",
+    name: "Qualify First",
+    tagline: "Premium RPL facilitator website with its own admin CMS, replacing a WordPress site on SiteGround with no developer needed for content changes.",
+    summary:
+      "Qualify First helps experienced Australian workers turn their work history into a nationally recognised qualification through Recognition of Prior Learning. I built the public website and a full admin dashboard behind it: qualifications, partner RTOs, salary data, blog, FAQs, contact details, media and form enquiries, all editable by non-technical staff and live on the site within seconds. It went live on qualifyfirst.com.au, replacing the old WordPress site.",
+    role: "Full-Stack Developer",
+    status: "COMPLETE",
+    category: "Professional",
+    badges: ["Production"],
+    featured: false,
+    cover: "/images/thumbnails/qualify-first-cover.webp",
+    demo: "https://qualifyfirst.com.au/",
+    caseStudy: true,
+    stack: ["Astro", "React", "TypeScript", "Three.js", "React Three Fiber", "GSAP", "Tiptap", "MySQL", "Kysely", "Nodemailer", "Tailwind CSS", "SiteGround Node.js"],
+    problem: [
+      "Qualify First is an RPL facilitator: it helps experienced workers gather evidence so a partner Registered Training Organisation (RTO) can assess them for a nationally recognised qualification. The business needed a site that felt premium and explained a confusing process clearly.",
+      "The previous WordPress site could not carry that. Qualification details, partner RTOs, salary figures and contact details were scattered, and every change needed a developer. The new site also had to keep the approved design, with its 3D hero and interactive pathway, while letting staff keep the content current.",
+      "It also had to run on the client's existing SiteGround GrowBig hosting, with no paid email API, no paid database and no loss of the business's Google email.",
+    ],
+    solution: [
+      "I kept the Astro and React front end and moved all editable content into MySQL, so public pages render from the database. A change saved in the admin shows on the live site within seconds, with no rebuild or redeploy.",
+      "The admin dashboard covers qualifications and units, career and salary records, partner RTOs and their qualification mappings, FAQs, contact details, a persistent media library, a visual blog editor and an enquiry inbox. It is written for non-technical staff, with plain labels, previews and confirmations.",
+      "Enquiries are saved first and emailed second through the hosting mail relay, with bounded retries, a clear delivery status and a manual retry that reports exactly what happened.",
+    ],
+    contribution: [
+      "I designed and built the full stack: the database schema and migrations, the content seed from the client's existing data, the admin app, the authentication and the deployment package for SiteGround.",
+      "Sign-in uses individual passwords, mandatory authenticator 2FA, recovery codes, CSRF checks, rate limits and an activity log. Owners can invite staff by single-use expiring links, assign roles and turn accounts off, and the last owner can never be removed.",
+      "I ran the production cutover from WordPress to the Node.js app with a documented rollback, redirected 182 legacy URLs, checked all 179 sitemap pages and cleaned up the test data afterwards.",
+    ],
+    decisions: [
+      {
+        title: "Content lives in the database",
+        body: "Qualifications, RTOs, salaries and posts are rows, not source files. One RTO or salary record updates every page that shows it, and nobody edits code to change a phone number.",
+      },
+      {
+        title: "Save the enquiry, then send the email",
+        body: "A visitor's enquiry is stored before any email is attempted. If the mail relay fails, the enquiry is still there, retries are bounded and staff can retry from the admin with an honest result.",
+      },
+      {
+        title: "No paid services",
+        body: "Hosting, database, media storage and email all run on the client's existing plan. Media is stored outside the deployed build so uploads survive every redeploy.",
+      },
+      {
+        title: "Safe access by default",
+        body: "Two-factor sign-in is mandatory, role changes need a fresh authenticator check, and the interface prevents locking the business out of its own admin.",
+      },
+    ],
+    metrics: [
+      { value: "146", label: "qualifications migrated and editable" },
+      { value: "20", label: "partner RTOs with logo and mappings" },
+      { value: "182", label: "legacy URLs redirected" },
+      { value: "179", label: "sitemap pages verified live" },
+    ],
+    screenshots: [
+      { src: "/images/qualify-first/home.webp", alt: "Qualify First homepage with the animated mosaic hero and industry selector" },
+      { src: "/images/qualify-first/industries.webp", alt: "Qualify First industries page with twelve industry cards" },
+      { src: "/images/qualify-first/journey.webp", alt: "Interactive RPL journey scene showing evidence laid out on a workbench" },
+      { src: "/images/qualify-first/rpl.webp", alt: "What is RPL page with a tradesperson working wood in the hero" },
+    ],
+    featuredTagline: "A live RPL facilitator website with a custom admin CMS: 146 qualifications, 20 partner RTOs, a visual blog editor and reliable enquiry email, running on SiteGround Node.js.",
+  },
+  {
     slug: "voicecon",
     attribution: "Client Project",
     repoAccess: "private",
