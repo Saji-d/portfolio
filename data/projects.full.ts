@@ -650,7 +650,7 @@ Add to Cart ──▶ qty / discount ──▶ Checkout ──▶ Dashboard + An
     featured: true,
     cover: "/images/thumbnails/aria-erp-dashboard.webp",
     caseStudy: true,
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Vitest", "Vercel"],
+    stack: ["React", "Vite", "TypeScript", "Express", "PostgreSQL", "Prisma", "Tailwind CSS", "Vitest"],
     solution: [
       "Sales, purchasing, inventory, finance and HR share the same records. Aria is designed to link quotes to orders and invoices, match purchase orders with receipts and supplier bills, and give managers a view of open commitments, stock movement and cash flow.",
     ],

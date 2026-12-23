@@ -210,7 +210,7 @@ export const projects: Project[] = [
     cover: "/images/thumbnails/aria-erp-dashboard.webp",
     preserveCoverFrame: true,
     caseStudy: true,
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Vitest", "Vercel"],
+    stack: ["React", "Vite", "TypeScript", "Express", "PostgreSQL", "Prisma", "Tailwind CSS", "Vitest"],
   },
   {
     slug: "casevault",

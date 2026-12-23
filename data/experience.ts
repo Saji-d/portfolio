@@ -50,8 +50,8 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       "Working remotely on Australian hours, planning each day's work and reporting progress clearly.",
     ],
     resumePoints: [
-      "Building Lumifi SMS, a multi-tenant student and learning platform for Australian RTOs.",
-      "Building World Bridge's two-market staffing site on one domain with geolocation routing.",
+      "Own end-to-end software delivery across architecture, frontend, backend and database design.",
+      "Manage production deployments, infrastructure, security and ongoing application maintenance.",
     ],
   },
   {
@@ -74,8 +74,8 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       "Coordinating remotely with a US-based team across time zones on a flexible contract schedule.",
     ],
     resumePoints: [
-      "Maintain and extend the company's existing ERP system, fixing issues and adding features.",
-      "Building an external ERP for partners, linking quotes to invoices and purchase orders to receipts.",
+      "Maintain and extend enterprise applications, improving functionality and reliability.",
+      "Architect data models and business workflows to support enterprise process automation.",
     ],
   },
   {
@@ -97,8 +97,8 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       "Built the frontend and contributed Convex backend logic for a NITOR trauma unit's patient management and bed occupancy system.",
     ],
     resumePoints: [
-      "Built the team's FastAPI OCR and fraud-detection service for InvoicePilot, migrating Mindee to V2.",
-      "Delivered FUMAK, an Android + Next.js inventory and POS system, as sole developer.",
+      "Developed full-stack web and Android applications, taking independent ownership of product delivery.",
+      "Engineered backend services for document processing, fraud detection and business process automation.",
     ],
   },
   {
@@ -121,7 +121,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       "Collaborated in agile development workflows utilizing Git for version control and system deployment.",
     ],
     resumePoints: [
-      "Built responsive UIs with HTML5, CSS3, Bootstrap 5 and JavaScript (ES6+), wired to REST APIs.",
+      "Developed responsive web interfaces and integrated REST APIs to support application functionality.",
     ],
   },
 ];

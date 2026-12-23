@@ -17,39 +17,15 @@ export const resume = {
       link: null,
       stack: "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Better Auth, Vitest",
       points: [
-        "Building a multi-tenant SMS + LMS for Australian RTOs, from applications to certification.",
+        "Developing a multi-tenant student management platform with PostgreSQL row-level security for Australian RTOs.",
       ],
     },
     {
       name: "Aria ERP",
       link: null,
-      stack: "Next.js, TypeScript, PostgreSQL, Prisma, Better Auth, Vitest",
+      stack: "React, Express, TypeScript, PostgreSQL, Prisma, Vitest",
       points: [
-        "Building a full-stack ERP for a BPO team, designed to unite quote-to-invoice and purchase-to-receipt flows.",
-      ],
-    },
-    {
-      name: "World Bridge",
-      link: null,
-      stack: "Next.js, React, TypeScript, GSAP; planned: PostgreSQL, Prisma, Cloudflare R2",
-      points: [
-        "Building a staffing website and résumé bank for Australian employers and Bangladeshi candidates.",
-      ],
-    },
-    {
-      name: "InvoicePilot",
-      link: null,
-      stack: "Python, FastAPI, Redis Streams, Supabase, Cloudflare R2",
-      points: [
-        "Built an 11-stage OCR pipeline with fraud detection, Redis Streams workers and 246 pytest tests.",
-      ],
-    },
-    {
-      name: "Qualify First",
-      link: "https://qualifyfirst.com.au/",
-      stack: "Astro, React, TypeScript, Three.js, GSAP, MySQL, Tiptap, Nodemailer",
-      points: [
-        "Built the RPL facilitator website and a custom admin CMS with two-factor sign-in, a visual blog editor and retrying enquiry email, live on SiteGround Node.js.",
+        "Developing an enterprise ERP designed to unify workflows across 21 departments and 7 divisions.",
       ],
     },
     {
@@ -57,47 +33,47 @@ export const resume = {
       link: "https://voicecon.app/",
       stack: "Kotlin, Jetpack Compose, Fastify, Prisma, PostgreSQL, Python, PyTorch, Twilio",
       points: [
-        "Built the Kotlin app, billing API and admin panel, bridging Twilio to a GPU voice-conversion worker.",
+        "Integrated Android, billing APIs and Twilio with a GPU-powered real-time voice conversion pipeline.",
       ],
     },
     {
-      name: "FUMAK Inventory",
-      link: "https://fumak-inventory.vercel.app/",
-      stack: "Kotlin, Jetpack Compose, ML Kit, Next.js, Prisma, PostgreSQL",
+      name: "InvoicePilot",
+      link: null,
+      stack: "Python, FastAPI, Redis Streams, Supabase, Cloudflare R2",
       points: [
-        "Built a stock and sales dashboard with low-stock alerts, profit tracking and Android barcode-scan checkout.",
+        "Engineered an OCR extraction service with fraud detection, Redis Streams workers and 246 automated tests.",
       ],
     },
     {
-      name: "NITOR Patient Management",
-      link: "https://dr-stone.vercel.app/",
-      stack: "React 18, TypeScript, Vite, Framer Motion, Convex",
+      name: "GradMeridian (Open Source)",
+      link: "https://github.com/Saji-d/gradmeridian",
+      stack: "Next.js, TypeScript, Tailwind CSS, Vitest, Playwright",
       points: [
-        "Built the React frontend and contributed Convex backend logic for patient management and bed occupancy at NITOR.",
+        "Independently developed a local-first graduate study and IELTS platform with automated testing and CI.",
       ],
     },
     {
-      name: "CaseVault",
-      link: "https://casevault-bd.vercel.app",
-      stack: "Python, FastAPI, SQLAlchemy, Next.js, Tailwind CSS",
+      name: "Lumifi Solutions Website",
+      link: "https://www.lumifisolutions.com/",
+      stack: "Astro, React, TypeScript, GSAP, Lenis, Motion",
       points: [
-        "Built a FastAPI and Next.js app (9 API endpoints) for ranked search over 46 legal documents.",
+        "Engineered an interactive corporate website with custom motion systems and six animated product showcases.",
       ],
     },
     {
-      name: "LedgerTurf",
-      link: "https://ledgerturf.vercel.app/",
-      stack: "MongoDB, Express, React, Node.js, JWT, Redux Toolkit, Google Maps",
+      name: "Qualify First",
+      link: "https://qualifyfirst.com.au/",
+      stack: "Astro, React, TypeScript, Three.js, MySQL, Tiptap",
       points: [
-        "Built a MERN turf-booking app with JWT auth, role-based access, slot-overlap checks and Google Maps.",
+        "Delivered a production RPL facilitator website with a custom CMS, replacing its legacy WordPress site.",
       ],
     },
     {
-      name: "Neuro-Screen (Thesis)",
-      link: "https://neuro-screen.streamlit.app/",
-      stack: "Python, CatBoost, PyTorch, SHAP, scikit-learn, Streamlit",
+      name: "World Bridge",
+      link: null,
+      stack: "Next.js, React, TypeScript, GSAP, PostgreSQL",
       points: [
-        "Built a leakage-controlled stacked ensemble with nested cross-validation on 2,236 survey responses.",
+        "Developing a dual-market recruitment platform with a résumé bank and geolocation-based routing.",
       ],
     },
   ],
@@ -123,7 +99,7 @@ export const resume = {
   ],
   thesis: {
     name: "Neuro-Screen: Evaluating Stacked Ensemble for Predicting Cognitive Symptoms in University Students at Sleep Risk",
-    stack: "CatBoost, XGBoost, LightGBM, PyTorch, Streamlit",
+    stack: "PyTorch, scikit-learn, CatBoost, XGBoost, LightGBM, Streamlit",
     points: [
       "Group research project at AIUB: built the Streamlit app and ran the re-analysis of 2,236 student survey responses.",
       "Leakage-controlled design: excluded all nine outcome-defining items and evaluated a four-model stack with 5x3 nested cross-validation.",
