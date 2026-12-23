@@ -9,6 +9,22 @@ export const metadata: Metadata = {
   title: "Résumé",
   description: `Full résumé of ${SITE.name}: Full-Stack Software Engineer | AI/ML. Downloadable PDF.`,
   alternates: { canonical: "/resume" },
+  // Own openGraph block: otherwise the layout's og:url (the homepage) is
+  // inherited and link previews such as LinkedIn resolve to the homepage.
+  openGraph: {
+    type: "profile",
+    url: "/resume",
+    siteName: SITE.name,
+    title: `Résumé · ${SITE.name}`,
+    description: "One-page résumé: experience, projects and skills.",
+    images: [{ url: "/images/og/resume.jpg", width: 1200, height: 630, alt: `Résumé of ${SITE.name}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Résumé · ${SITE.name}`,
+    description: "One-page résumé: experience, projects and skills.",
+    images: ["/images/og/resume.jpg"],
+  },
 };
 
 function Section({
