@@ -648,7 +648,7 @@ Add to Cart ──▶ qty / discount ──▶ Checkout ──▶ Dashboard + An
     category: "Professional",
     badges: ["Production"],
     featured: true,
-    cover: "/images/thumbnails/aria-erp-warm-ink.webp",
+    cover: "/images/thumbnails/aria-erp-dashboard.webp",
     caseStudy: true,
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Vitest", "Vercel"],
     solution: [

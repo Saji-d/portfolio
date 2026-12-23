@@ -207,7 +207,7 @@ export const projects: Project[] = [
     badges: ["Production"],
     featured: true,
     featuredTagline: "Cloud ERP for service businesses, with quote-to-invoice, purchasing, stock and finance in one workspace.",
-    cover: "/images/thumbnails/aria-erp-warm-ink.webp",
+    cover: "/images/thumbnails/aria-erp-dashboard.webp",
     preserveCoverFrame: true,
     caseStudy: true,
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Vitest", "Vercel"],
