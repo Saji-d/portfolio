@@ -112,7 +112,7 @@ export const projects: Project[] = [
     attribution: "Lumifi Solutions",
     repoAccess: "private",
     name: "Lumifi Solutions Website",
-    tagline: "A motion-driven corporate website that turns a software product ecosystem into an interactive digital experience.",
+    tagline: "Company website for Lumifi Solutions, with a scripted dashboard homepage and an animated showcase for each product.",
     summary:
       "The corporate website for Lumifi Solutions, built around custom motion systems and an interactive product ecosystem. The homepage plays a scripted dashboard being built, and each product has its own animated showcase.",
     role: "Full-Stack Developer",
@@ -125,25 +125,25 @@ export const projects: Project[] = [
     caseStudy: true,
     stack: ["Astro", "React", "TypeScript", "GSAP", "Lenis", "Motion", "Rough.js"],
     problem: [
-      "Lumifi Solutions builds a connected family of software products, and its previous site was a static page that could not show how they fit together.",
+      "Lumifi Solutions builds a family of connected software products and needed a website that shows how they work, not only lists them.",
     ],
     solution: [
       "I rebuilt the site as an interactive experience. The homepage runs a scripted dashboard demo, and each product has its own animated showcase that explains it by showing it.",
       "Motion is handled by shared systems built on GSAP, Lenis and Motion rather than one-off effects, so pages stay consistent and respect reduced-motion settings.",
     ],
     contribution: [
-      "I designed and built the front end: the motion systems, six product showcases, a shared design system with tokens, responsive layouts and light and dark sections.",
+      "I designed and built the front end: the motion systems, six product showcases, a shared design system with tokens and responsive layouts.",
     ],
-    featuredTagline: "A motion-driven corporate website with custom motion systems and six interactive product showcases.",
+    featuredTagline: "Company website with a scripted dashboard homepage and six animated product showcases.",
   },
   {
     slug: "aria-business-website",
     attribution: "RemoteIntegrity",
     repoAccess: "private",
     name: "Aria Business Solutions Website",
-    tagline: "Marketing website for Aria, a supervised-staffing company, built from the approved Figma design with scroll-driven motion and a fully responsive layout.",
+    tagline: "Marketing website for a supervised-staffing company, built from an approved Figma design.",
     summary:
-      "A single-page marketing site for Aria Business Solutions, which provides office-based, supervised staff for growing businesses. It features a pinned supervisor section with a card stack that slides up as you scroll, a role carousel, a four-step journey, success stories, an FAQ and an interactive halftone wordmark footer. It is responsive from 320px phones to 2560px monitors.",
+      "Marketing website for Aria Business Solutions, which provides office-based, supervised staff for growing businesses. Responsive from 320px phones to 2560px monitors, with a pinned supervisor section, a role carousel, an FAQ and an interactive halftone footer.",
     role: "Full-Stack Developer (contract)",
     status: "COMPLETE",
     category: "Professional",
@@ -154,17 +154,16 @@ export const projects: Project[] = [
     caseStudy: true,
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright", "GitHub Actions", "Vercel"],
     problem: [
-      "Aria Business Solutions needed a public website that explained a new idea, office-based staff with a dedicated supervisor, quickly and credibly to business owners.",
+      "Aria Business Solutions needed a public website that explains supervised, office-based staff clearly to business owners.",
     ],
     solution: [
-      "The site is a single page built from the approved Figma design in Next.js, React and Tailwind CSS. The supervisor section pins in place while a card stack slides up as you scroll, and the hero, role carousel, journey steps, success stories and FAQ share one set of design tokens.",
-      "It is responsive from 320px phones to 2560px monitors, with a sticky header that shrinks on scroll, scroll-spy navigation, a full-screen mobile menu and image output in AVIF and WebP.",
+      "A single-page site built from the approved Figma design in Next.js and Tailwind CSS. A supervisor section pins in place while a card stack slides up, and the page also has a role carousel, a four-step journey, an FAQ and an interactive halftone footer.",
+      "It is responsive from 320px phones to 2560px monitors and passes lint, type-check and format checks in CI.",
     ],
     contribution: [
-      "I built the website together with one other developer, as part of the same engagement as the Aria ERP. I implemented the layout, components, scroll animations and interactive elements, including the halftone wordmark.",
-      "The project runs lint, type-check and format checks in GitHub Actions CI, ships structured data, a sitemap and robots rules, and is deployed on Vercel.",
+      "Built together with one other developer, alongside the Aria ERP. I implemented the layout, components, scroll animations and the halftone footer.",
     ],
-    featuredTagline: "A responsive, motion-rich marketing website for a supervised-staffing company, built from an approved Figma design.",
+    featuredTagline: "Marketing website for a supervised-staffing company, built from an approved Figma design.",
   },
   {
     slug: "voicecon",
