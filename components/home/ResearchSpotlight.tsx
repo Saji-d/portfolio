@@ -12,7 +12,7 @@ export default function ResearchSpotlight() {
     <section
       id="research"
       aria-label="Research"
-      className="section-chapter relative overflow-hidden"
+      className="section-chapter section-fit relative overflow-hidden"
     >
       <div className="container-site">
         <Reveal>

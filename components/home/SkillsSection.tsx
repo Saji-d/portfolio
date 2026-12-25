@@ -30,7 +30,7 @@ export default function SkillsSection() {
     <section
       id="capabilities"
       aria-label="Skills"
-      className="section-chapter relative"
+      className="section-chapter section-fit relative"
     >
       <div className="container-site">
         <Reveal>

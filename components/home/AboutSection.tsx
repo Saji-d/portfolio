@@ -108,7 +108,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-label="About"
-      className="relative flex scroll-mt-[var(--nav-offset)] flex-col justify-center overflow-hidden py-[var(--section-y)]"
+      className="section-fit relative scroll-mt-0 overflow-hidden pb-[calc(var(--section-y)*0.5)] pt-[calc(var(--nav-offset)+var(--section-y))]"
     >
       <div className="container-site">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,460px)_1fr] lg:items-start lg:gap-8">

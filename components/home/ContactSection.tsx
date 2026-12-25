@@ -45,7 +45,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative overflow-hidden scroll-mt-[var(--nav-offset)] pt-[var(--section-y)] pb-[calc(var(--section-y)*0.6)]"
+      className="relative overflow-hidden scroll-mt-0 pt-[calc(var(--nav-offset)+var(--section-y))] pb-[calc(var(--section-y)*0.6)]"
     >
       <div className="container-site">
         <MotionConfig reducedMotion="user">
@@ -70,7 +70,7 @@ export default function ContactSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                 </span>
-                Currently building
+                Open to better opportunities
               </span>
             </motion.div>
 

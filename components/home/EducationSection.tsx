@@ -176,7 +176,7 @@ export default function EducationSection() {
     <section
       id="education"
       aria-label="Education"
-      className="section-chapter section-chapter-tight relative"
+      className="section-chapter section-chapter-tight section-fit relative"
     >
       <div className="container-site">
         <Reveal>

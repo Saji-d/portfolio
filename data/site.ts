@@ -17,7 +17,7 @@ export const SITE = {
   githubHandle: "Saji-d",
   url: "https://www.sajidur.me",
   availability:
-    "Currently building full-stack systems for teams in Australia and the US. Happy to talk about interesting problems and select freelance work.",
+    "Open to better full-stack and applied ML roles, plus select freelance work. I work remotely with Australian and US teams.",
 } as const;
 
 export interface NavSectionLink {

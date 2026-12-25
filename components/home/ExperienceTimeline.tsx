@@ -44,7 +44,7 @@ export default function ExperienceTimeline() {
     <section
       id="experience"
       aria-label="Experience"
-      className="section-chapter relative overflow-hidden"
+      className="section-chapter section-fit relative overflow-hidden"
     >
       <div className="container-site">
         <Reveal>
