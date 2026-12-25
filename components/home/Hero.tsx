@@ -41,7 +41,7 @@ export default function Hero() {
             className="hero-enter mt-6 text-center"
             style={{ animationDelay: mobileDelays[1] }}
           >
-            <Eyebrow className="text-center">Full-Stack Software Engineer · AI/ML</Eyebrow>
+            <Eyebrow className="text-center">Full-Stack Software Engineer · Architecture to Production</Eyebrow>
             <h1 className="hero-name-signature mt-1 whitespace-nowrap text-[2.7rem] font-bold leading-[1.3] sm:text-[3rem]">
               Sajidur Rahman <span>Sajid</span>
             </h1>
@@ -97,7 +97,7 @@ export default function Hero() {
           <div className="grid items-start gap-10 lg:grid-cols-2 xl:gap-14">
             <div className="max-w-xl">
               <div className="hero-enter" style={{ animationDelay: delays[0] }}>
-                <Eyebrow>Full-Stack Software Engineer · AI/ML</Eyebrow>
+                <Eyebrow>Full-Stack Software Engineer · Architecture to Production</Eyebrow>
                 <h1 className="hero-name-signature mt-2 whitespace-nowrap text-[3.5rem] font-bold leading-[1.25] sm:text-[3.75rem] lg:text-[4rem]">
                   Sajidur Rahman <span>Sajid</span>
                 </h1>

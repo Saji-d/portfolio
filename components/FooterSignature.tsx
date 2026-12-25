@@ -211,6 +211,7 @@ export default function FooterSignature() {
 
   const [mode, setMode] = useState<Mode>("repel");
   const [controlsVisible, setControlsVisible] = useState(false);
+  const [finePointer, setFinePointer] = useState(true);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [radiusPct, setRadiusPct] = useState(DEFAULT_PCT);
   const [forcePct, setForcePct] = useState(DEFAULT_PCT);
@@ -238,8 +239,11 @@ export default function FooterSignature() {
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointerQuery = window.matchMedia("(pointer: fine)");
-    let interactive = !reducedMotionQuery.matches && finePointerQuery.matches;
+    // Touch devices get the same physics, driven by tap / drag and by scroll
+    // velocity instead of a hover cursor. Only reduced motion switches it off.
+    let interactive = !reducedMotionQuery.matches;
     setControlsVisible(interactive);
+    setFinePointer(finePointerQuery.matches);
 
     let width = 0;
     let height = 0;
@@ -604,25 +608,69 @@ export default function FooterSignature() {
       setHasInteracted((prev) => (prev ? prev : true));
     }
 
+    // Touch: a press holds the push for a short minimum so a quick tap still
+    // reads as a burst, and the pointer lingers a moment after lift so the
+    // dots visibly react before the field switches off.
+    let touchHoldTimer = 0;
+    let touchClearTimer = 0;
+    function releaseTouch() {
+      window.clearTimeout(touchHoldTimer);
+      window.clearTimeout(touchClearTimer);
+      touchHoldTimer = window.setTimeout(() => {
+        mouseDown = false;
+      }, 220);
+      touchClearTimer = window.setTimeout(() => {
+        pointerX = -9999;
+        pointerY = -9999;
+      }, 520);
+    }
+
     function onPointerMove(e: PointerEvent) {
-      if (e.pointerType !== "mouse") return;
       const rect = canvas.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
       pointerY = e.clientY - rect.top;
       markInteracted();
     }
-    function onPointerAway() {
+    function onPointerAway(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return;
       pointerX = -9999;
       pointerY = -9999;
       mouseDown = false;
     }
     function onPointerDown(e: PointerEvent) {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType === "mouse") {
+        mouseDown = true;
+        return;
+      }
+      window.clearTimeout(touchHoldTimer);
+      window.clearTimeout(touchClearTimer);
+      const rect = canvas.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
       mouseDown = true;
+      markInteracted();
     }
     function onPointerUp(e: PointerEvent) {
-      if (e.pointerType !== "mouse") return;
-      mouseDown = false;
+      if (e.pointerType === "mouse") {
+        mouseDown = false;
+        return;
+      }
+      releaseTouch();
+    }
+
+    // Scrolling ripples the name on touch devices: the page's scroll velocity
+    // is turned into a wave across the dots that the spring then settles.
+    let lastScrollY = window.scrollY;
+    function onScroll() {
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      if (!interactive || finePointerQuery.matches || !visible || dy === 0) return;
+      const amt = Math.max(-2, Math.min(2, dy / 28)) * baseForce * 0.3;
+      for (const d of dots) {
+        const wave = Math.sin(d.fx * 0.05 + d.fy * 0.035);
+        d.vy += amt * (0.75 + 0.25 * wave);
+        d.vx += amt * 0.45 * wave;
+      }
     }
 
     function onResize() {
@@ -631,8 +679,9 @@ export default function FooterSignature() {
     }
 
     function onReducedMotionChange() {
-      interactive = !reducedMotionQuery.matches && finePointerQuery.matches;
+      interactive = !reducedMotionQuery.matches;
       setControlsVisible(interactive);
+      setFinePointer(finePointerQuery.matches);
       if (!interactive) {
         for (const d of dots) {
           d.vx = 0;
@@ -698,6 +747,8 @@ export default function FooterSignature() {
       canvas.addEventListener("pointerleave", onPointerAway, { passive: true });
       canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
       window.addEventListener("pointerup", onPointerUp, { passive: true });
+      window.addEventListener("pointercancel", onPointerUp, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
     }
 
     return () => {
@@ -711,13 +762,17 @@ export default function FooterSignature() {
       canvas.removeEventListener("pointerleave", onPointerAway);
       canvas.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(touchHoldTimer);
+      window.clearTimeout(touchClearTimer);
     };
   }, []);
 
   return (
     <div className="w-full select-none">
       <div ref={containerRef} className="pointer-events-none w-full" aria-hidden="true">
-        <canvas ref={canvasRef} className="pointer-events-auto mx-auto block" />
+        <canvas ref={canvasRef} className="pointer-events-auto mx-auto block touch-pan-y" />
       </div>
       <span className="sr-only">Sajidur Rahman Sajid</span>
 
@@ -729,11 +784,11 @@ export default function FooterSignature() {
               hasInteracted ? "opacity-0" : "opacity-100"
             }`}
           >
-            hover to disturb
+            {finePointer ? "hover to disturb" : "tap, drag or scroll"}
           </span>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5">
-            <label className="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-muted">
+            {finePointer && <label className="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-muted">
               Radius
               <input
                 type="range"
@@ -747,7 +802,7 @@ export default function FooterSignature() {
                 style={{ accentColor: "var(--accent)" }}
               />
               <span className="w-8 tabular-nums text-text-muted/70">{radiusPct}%</span>
-            </label>
+            </label>}
 
             <div
               role="group"
@@ -771,7 +826,7 @@ export default function FooterSignature() {
               ))}
             </div>
 
-            <label className="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-muted">
+            {finePointer && <label className="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-text-muted">
               Force
               <input
                 type="range"
@@ -785,7 +840,7 @@ export default function FooterSignature() {
                 style={{ accentColor: "var(--accent-2)" }}
               />
               <span className="w-8 tabular-nums text-text-muted/70">{forcePct}%</span>
-            </label>
+            </label>}
           </div>
         </div>
       )}

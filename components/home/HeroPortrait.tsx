@@ -44,14 +44,6 @@ export default function HeroPortrait({ src, className, style }: HeroPortraitProp
           />
         </div>
       </div>
-
-      {/* Only shown in the desktop composition (HeroPortrait's other caller,
-          the mobile/tablet block in Hero.tsx, renders this at 144-160px
-          wide - too small for a chip this size to sit comfortably). */}
-      <div className="hero-portrait-badge card-meta absolute bottom-4 left-4 hidden items-center gap-2 whitespace-nowrap normal-case tracking-normal text-text-secondary lg:inline-flex">
-        <span className="hero-portrait-badge-dot" />
-        Open to work
-      </div>
     </div>
   );
 }

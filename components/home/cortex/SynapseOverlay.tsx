@@ -1078,7 +1078,7 @@ export default function SynapseOverlay({ onDone }: { onDone: () => void }) {
           data-cortex-anim
           className="synapse-subtitle-in mt-4 font-mono text-xs tracking-[0.12em] text-text-secondary sm:text-sm"
         >
-          Full-Stack Software Engineer · AI/ML
+          Full-Stack Software Engineer · Architecture to Production
         </p>
         <p
           data-cortex-anim

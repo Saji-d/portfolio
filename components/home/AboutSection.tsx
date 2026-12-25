@@ -128,29 +128,30 @@ export default function AboutSection() {
               The world is part of the work.
             </motion.h2>
             <ul className="mt-3.5 space-y-2 font-mono text-[0.75rem] font-medium uppercase leading-[1.7] tracking-[0.08em] text-text-muted sm:mt-4">
-              <motion.li variants={fadeUp} className="flex items-start gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <motion.li variants={fadeUp} className="flex items-center gap-2.5">
+                <span className="aspect-square w-1.5 shrink-0 -translate-y-[0.4px] self-center rounded-full bg-accent" />
                 <span className="flex flex-wrap items-baseline gap-x-1.5">
                   <span>CURRENTLY BUILDING</span>
                   <span className="text-accent-hover">·</span>
                   <span className="text-text-secondary">SOFTWARE SYSTEMS</span>
                 </span>
               </motion.li>
-              <motion.li variants={fadeUp} className="flex items-start gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <motion.li variants={fadeUp} className="flex items-center gap-2.5">
+                <span className="aspect-square w-1.5 shrink-0 -translate-y-[0.4px] self-center rounded-full bg-accent" />
                 <span className="flex flex-wrap items-baseline gap-x-1.5">
                   <span>WORKING ACROSS</span>
                   <span className="text-accent-hover">·</span>
                   <span className="text-text-secondary">FULL-STACK + AI/ML</span>
                 </span>
               </motion.li>
-              <motion.li variants={fadeUp} className="flex items-start gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span className="flex flex-col">
-                  <span>{SITE.location}</span>
-                  <span className="text-[0.6875rem] normal-case tracking-normal text-text-secondary">
-                    {SITE.timezone} · remote with US and Australian teams
-                  </span>
+              <motion.li variants={fadeUp} className="flex items-center gap-2.5">
+                <span className="aspect-square w-1.5 shrink-0 -translate-y-[0.4px] self-center rounded-full bg-accent" />
+                <span className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span>BASED IN</span>
+                  <span className="text-accent-hover">·</span>
+                  <span className="text-text-secondary">{SITE.location}</span>
+                  <span className="text-accent-hover">·</span>
+                  <span className="text-text-secondary">{SITE.timezone}</span>
                 </span>
               </motion.li>
             </ul>

@@ -698,8 +698,8 @@ Add to Cart ──▶ qty / discount ──▶ Checkout ──▶ Dashboard + An
     slug: "aria-erp",
     attribution: "RemoteIntegrity",
     name: "Aria ERP",
-    tagline: "Cloud ERP for service businesses, unifying sales, procurement, inventory, finance and workforce operations.",
-    summary: "Aria ERP gives service businesses one workspace for sales, purchasing, inventory, finance and people operations. Teams can follow the flow from quote to invoice and from purchase request to goods receipt, with shared customer, supplier and product records. The operations dashboard is designed to surface pending approvals, low stock, open orders and outstanding balances across departments.",
+    tagline: "Enterprise ERP in development, designed to unify sales, purchasing, stock, finance and HR across 7 divisions and 21 departments.",
+    summary: "Enterprise ERP in active development, designed to unify workflows across 7 divisions and 21 departments. Sales, purchasing, inventory, finance and HR are planned around one set of records, so a quote flows through to an invoice and a purchase request through to a goods receipt. The operations dashboard is designed to surface pending approvals, low stock, open orders and outstanding balances.",
     role: "Full-Stack Developer (contract)",
     status: "ACTIVE",
     category: "Professional",
@@ -714,7 +714,7 @@ Add to Cart ──▶ qty / discount ──▶ Checkout ──▶ Dashboard + An
     contribution: [
       "I am the full-stack developer on the project, working across the front end, back end, APIs and database on a contract basis.",
     ],
-    featuredTagline: "Cloud ERP for service businesses, with quote-to-invoice, purchase approvals, stock control and financial reporting in one workspace.",
+    featuredTagline: "Enterprise ERP designed for 7 divisions and 21 departments, from quote to invoice through purchasing, stock and finance.",
     problem: [
       "Day-to-day operations are often spread across separate spreadsheets and tools, so sales, stock, purchasing, payments and HR records drift out of step and are slow to reconcile.",
     ],

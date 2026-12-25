@@ -41,13 +41,13 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: true,
     tag: "Current",
     detail:
-      "Building Lumifi SMS, a multi-tenant student and learning platform for Australian training colleges, and World Bridge's two-market staffing site, from database design to the interface, on Australian hours.",
+      "Own architecture, frontend, backend and database work across multiple products, and manage production deployments, infrastructure and security, on Australian hours.",
     timelinePoints: [
-      "Building Lumifi SMS, a multi-tenant student and learning platform for Australian training colleges, and owning its Applications and Enrolments module from schema and migrations to server logic and UI.",
-      "Building World Bridge, a staffing site with separate Australian-employer and Bangladeshi-candidate experiences on one domain, with geolocation-based routing in progress.",
-      "Writing integration and concurrency tests alongside the code, and running accessibility and responsive checks before work is handed over.",
-      "Applying least-privilege database access and strict per-tenant data isolation, and keeping documentation and changelogs current with every change.",
-      "Working remotely on Australian hours, planning each day's work and reporting progress clearly.",
+      "Own end-to-end software delivery across architecture, frontend, backend and database design.",
+      "Build interactive web apps, scalable platforms and internal management systems.",
+      "Manage production deployments, infrastructure, security and ongoing application maintenance.",
+      "Write integration and concurrency tests alongside the code, and run accessibility and responsive checks before handover.",
+      "Work remotely on Australian hours, planning each day's work and reporting progress clearly.",
     ],
     resumePoints: [
       "Own end-to-end software delivery across architecture, frontend, backend and database design.",
@@ -67,15 +67,15 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: true,
     tag: "Contract",
     detail:
-      "Maintaining and extending the company's existing ERP system while designing and building a separate external ERP for partner organisations, balancing day-to-day fixes with new development on a flexible, time-zone-spanning schedule.",
+      "Design enterprise architecture, data models and operational workflows, and develop full-stack features built for maintainability and scalability, with a US-based team across time zones.",
     timelinePoints: [
-      "Maintaining and extending the company's existing ERP system, fixing issues and adding features as the business needs them.",
-      "Designing and building a separate external ERP system for partner organisations.",
-      "Coordinating remotely with a US-based team across time zones on a flexible contract schedule.",
+      "Design enterprise architecture, data models and operational workflows.",
+      "Develop full-stack features with a focus on maintainability and scalability.",
+      "Collaborate with international stakeholders on technical planning and software delivery.",
     ],
     resumePoints: [
-      "Maintain and extend enterprise applications, improving functionality and reliability.",
-      "Architect data models and business workflows to support enterprise process automation.",
+      "Design enterprise architecture, data models and operational workflows.",
+      "Develop full-stack features with a focus on maintainability and scalability.",
     ],
   },
   {
@@ -90,11 +90,10 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: false,
     tag: "Complete",
     detail:
-      "Built the FastAPI OCR and fraud-detection service for InvoicePilot, delivered the FUMAK inventory and POS system as sole developer, and worked on the frontend and Convex backend of a NITOR trauma-unit patient system.",
+      "Independently delivered full-stack web and Android applications, and built backend services for document processing, fraud detection and automation.",
     timelinePoints: [
-      "Built the team's FastAPI OCR and fraud-detection service for InvoicePilot, migrating Mindee to V2.",
-      "Delivered FUMAK, an Android and Next.js inventory and POS system with a stock and sales dashboard, as sole developer.",
-      "Built the frontend and contributed Convex backend logic for a NITOR trauma unit's patient management and bed occupancy system.",
+      "Independently delivered full-stack web and Android applications.",
+      "Built backend services for document processing, fraud detection and business process automation.",
     ],
     resumePoints: [
       "Developed full-stack web and Android applications, taking independent ownership of product delivery.",
@@ -114,11 +113,11 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: false,
     tag: "Complete",
     detail:
-      "Developed responsive frontend interfaces with HTML5, CSS3 and modern JavaScript (ES6+), integrated them with backend RESTful APIs with robust error handling and worked in agile, Git-based workflows.",
+      "Built responsive web interfaces and integrated them with REST APIs, working in agile, Git-based workflows.",
     timelinePoints: [
-      "Developed responsive frontend interfaces utilizing HTML5, CSS3 and modern JavaScript (ES6+).",
-      "Integrated frontend layout structures with backend RESTful APIs with robust error handling.",
-      "Collaborated in agile development workflows utilizing Git for version control and system deployment.",
+      "Built responsive web interfaces with HTML5, CSS3 and modern JavaScript (ES6+).",
+      "Integrated frontend layouts with backend REST APIs, with robust error handling.",
+      "Worked in agile workflows with Git for version control and deployment.",
     ],
     resumePoints: [
       "Developed responsive web interfaces and integrated REST APIs to support application functionality.",

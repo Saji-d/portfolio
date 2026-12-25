@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Sajidur Rahman Sajid",
   firstName: "Sajid",
-  role: "Full-Stack Software Engineer | AI/ML",
+  role: "Full-Stack Software Engineer | Architecture to Production",
   tagline:
     "I build full-stack software and production AI/ML pipelines that are fast, reliable and worth trusting.",
   email: "sajid.stem@gmail.com",
@@ -17,7 +17,7 @@ export const SITE = {
   githubHandle: "Saji-d",
   url: "https://www.sajidur.me",
   availability:
-    "Open to better full-stack and applied ML roles, plus select freelance work. I work remotely with Australian and US teams.",
+    "Currently building full-stack systems for teams in Australia and the US. Happy to talk about interesting problems and select freelance work.",
 } as const;
 
 export interface NavSectionLink {

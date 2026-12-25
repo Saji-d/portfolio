@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `Full résumé of ${SITE.name}: Full-Stack Software Engineer | AI/ML. Downloadable PDF.`,
+  description: `Full résumé of ${SITE.name}: Full-Stack Software Engineer | Architecture to Production. Downloadable PDF.`,
   alternates: { canonical: "/resume" },
   // Own openGraph block: otherwise the layout's og:url (the homepage) is
   // inherited and link previews such as LinkedIn resolve to the homepage.
