@@ -28,6 +28,14 @@ export default function Nav() {
   const headerRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
+  // While a nav click is smooth-scrolling the page, the scroll spy below must
+  // not re-detect the section: at the start of the scroll it still reads the
+  // old section (indicator jumps back) and then it reads every section the
+  // scroll passes through (indicator slides across them). The clicked tab is
+  // held as active until the scroll comes to rest, or the visitor takes over.
+  const navLockRef = useRef<{ section: string | null; idle: number; safety: number } | null>(null);
+  const releaseNavLockRef = useRef<() => void>(() => {});
+
   // On a hard load / refresh with a #section in the URL, Next's App Router
   // does not reliably perform the browser's native hash-scroll - the page
   // silently lands at the top with the hash still in the address bar. Worse,
@@ -124,6 +132,11 @@ export default function Nav() {
     let pending = 0;
     const update = () => {
       pending = 0;
+      const lock = navLockRef.current;
+      if (lock) {
+        setActiveSection((prev) => (prev === lock.section ? prev : lock.section));
+        return;
+      }
       const navBottom = headerRef.current?.getBoundingClientRect().bottom ?? 88;
       // Chapters land with their top edge at the viewport top (scroll-margin
       // is 0), so any section whose top has risen to the navbar line - or
@@ -137,15 +150,45 @@ export default function Nav() {
       }
       setActiveSection((prev) => (prev === current ? prev : current));
     };
+    const releaseLock = () => {
+      const lock = navLockRef.current;
+      if (!lock) return;
+      window.clearTimeout(lock.idle);
+      window.clearTimeout(lock.safety);
+      navLockRef.current = null;
+      update();
+    };
+    releaseNavLockRef.current = releaseLock;
     const onScroll = () => {
+      const lock = navLockRef.current;
+      if (lock) {
+        // Still scrolling toward the clicked section: release once it rests.
+        window.clearTimeout(lock.safety);
+        window.clearTimeout(lock.idle);
+        lock.idle = window.setTimeout(releaseLock, 160);
+      }
       if (!pending) pending = window.setTimeout(update, 50);
     };
+    // The visitor grabbing the scroll mid-jump ends the hold immediately.
+    const onUserTakeover = () => releaseLock();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("wheel", onUserTakeover, { passive: true });
+    window.addEventListener("touchstart", onUserTakeover, { passive: true });
+    window.addEventListener("keydown", onUserTakeover);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", onUserTakeover);
+      window.removeEventListener("touchstart", onUserTakeover);
+      window.removeEventListener("keydown", onUserTakeover);
+      const lock = navLockRef.current;
+      if (lock) {
+        window.clearTimeout(lock.idle);
+        window.clearTimeout(lock.safety);
+        navLockRef.current = null;
+      }
       if (pending) window.clearTimeout(pending);
     };
   }, [pathname]);
@@ -159,6 +202,23 @@ export default function Nav() {
     document.documentElement.dataset.section = activeSection ?? "";
   }, [activeSection]);
 
+  // Marks `section` active right away and keeps it that way for the length of
+  // the smooth scroll (see navLockRef). The safety timer covers the case
+  // where the page is already at the target and never fires a scroll event.
+  const holdActive = (section: string | null) => {
+    const prev = navLockRef.current;
+    if (prev) {
+      window.clearTimeout(prev.idle);
+      window.clearTimeout(prev.safety);
+    }
+    setActiveSection(section);
+    navLockRef.current = {
+      section,
+      idle: 0,
+      safety: window.setTimeout(() => releaseNavLockRef.current(), 900),
+    };
+  };
+
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     section: string
@@ -166,7 +226,7 @@ export default function Nav() {
     setOpen(false);
     if (pathname !== "/") return;
     e.preventDefault();
-    setActiveSection(section);
+    holdActive(section);
     document.getElementById(section)?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -178,7 +238,7 @@ export default function Nav() {
     setOpen(false);
     if (pathname !== "/") return;
     e.preventDefault();
-    setActiveSection(null);
+    holdActive(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
     window.history.replaceState(null, "", "/");
   };
