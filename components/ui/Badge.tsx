@@ -51,7 +51,7 @@ export type AttributionName = "Lumifi Solutions" | "RemoteIntegrity" | "Ledgercr
 
 /** Single source of badge colours (border / fill / text classes). Replace values here to recolour. */
 export const attributionColors: Record<AttributionName | "fallback", string> = {
-  "Lumifi Solutions": "border-rose-300/40 bg-rose-400/15 text-rose-200",
+  "Lumifi Solutions": "border-[#6A3DF0]/55 bg-[#6A3DF0]/20 text-[#B9A5FF]",
   RemoteIntegrity: "border-sky-400/45 bg-sky-400/15 text-sky-300",
   Ledgercross: "border-emerald-300/40 bg-emerald-400/15 text-emerald-200",
   "Client Project": "border-fuchsia-300/40 bg-fuchsia-400/15 text-fuchsia-200",
