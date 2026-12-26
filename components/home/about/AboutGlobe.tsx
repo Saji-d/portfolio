@@ -417,7 +417,7 @@ export default function AboutGlobe({ selectedId, onSelect }: AboutGlobeProps) {
     controls.minPolarAngle = Math.PI * 0.16;
     controls.maxPolarAngle = Math.PI * 0.84;
     const renderer = api.renderer();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     // crisp coastlines and city lights at a slant, toward the edge of the globe
     sharpenTextures(api.scene(), renderer.capabilities.getMaxAnisotropy());
     isReady.current = true;

@@ -150,7 +150,11 @@ function makeStars(count: number): Star[] {
   });
 }
 
-const FRAME_MS = 16;
+// Stars drift a few px/s and twinkle slowly, so 30fps is indistinguishable
+// from 60 and halves the cost of redrawing the whole field. Only a meteor
+// (900+ px/s) needs the full rate.
+const FRAME_MS = 32;
+const METEOR_FRAME_MS = 15;
 
 /** A multi-tone color wash - indigo / electric blue / cyan pooling toward a
  *  few corners, plus a soft violet dust patch - so the canvas reads as a
@@ -266,7 +270,7 @@ export default function ParticleField() {
       width = window.innerWidth;
       height = window.innerHeight;
       mobile = width < 768;
-      dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -275,7 +279,7 @@ export default function ParticleField() {
       // capped; mobile gets a sparser, cheaper field.
       const target = mobile
         ? Math.min(720, Math.max(460, Math.floor((width * height) / 500)))
-        : Math.min(3600, Math.max(2100, Math.floor((width * height) / 620)));
+        : Math.min(2600, Math.max(1500, Math.floor((width * height) / 800)));
 
       // grouped by colour so the fill colour changes as rarely as possible while drawing
       stars = makeStars(target).sort((a, b) => STAR_COLORS.indexOf(a.color) - STAR_COLORS.indexOf(b.color));
@@ -455,7 +459,7 @@ export default function ParticleField() {
     function loop(now: number) {
       if (!running) return;
       raf = requestAnimationFrame(loop);
-      if (now - lastDraw < FRAME_MS) return;
+      if (now - lastDraw < (meteor ? METEOR_FRAME_MS : FRAME_MS)) return;
       const dt = (now - lastDraw) / 1000;
       lastDraw = now;
       tick(Math.min(dt, 0.1));

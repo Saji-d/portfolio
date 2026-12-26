@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ParticleField from "@/components/ParticleField";
+import AnimationGate from "@/components/AnimationGate";
 import { CommandPaletteProvider } from "@/components/command-palette-context";
 import RouteProgress from "@/components/ui/RouteProgress";
 import ScrollProgress from "@/components/ui/ScrollProgress";
@@ -118,6 +119,7 @@ export default function RootLayout({
         <ScrollProgress />
         <RouteProgress />
         <ParticleField />
+        <AnimationGate />
         <CommandPaletteProvider>
           <Nav />
           <main id="main" className="relative z-10 outline-none">

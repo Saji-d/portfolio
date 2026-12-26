@@ -1240,3 +1240,11 @@
 
 /* Cursor (grab/grabbing) is applied imperatively in AboutGlobe.tsx, scoped
    to the actual rendered sphere via raycasting, not the whole card. */
+
+/* Set by AnimationGate on sections and the footer while they are off screen. */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

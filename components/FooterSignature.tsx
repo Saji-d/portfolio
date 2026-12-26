@@ -582,6 +582,19 @@ export default function FooterSignature() {
       }
     }
 
+    // Once every dot is back home and still, with nobody pointing at the
+    // signature, there is nothing left to simulate: stop the loop (the last
+    // frame is already on the canvas) and let wake() restart it on input.
+    let restFrames = 0;
+    function atRest() {
+      if (pointerX > -9000 || mouseDown || introFramesLeft > 0) return false;
+      for (const d of dots) {
+        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.02) return false;
+        if (Math.abs(d.x - d.fx) + Math.abs(d.y - d.fy) > 0.05) return false;
+      }
+      return true;
+    }
+
     function loop(now: number) {
       if (!running) return;
       raf = requestAnimationFrame(loop);
@@ -589,6 +602,15 @@ export default function FooterSignature() {
       lastDraw = now;
       tick();
       draw();
+      if (++restFrames >= 20) {
+        restFrames = 0;
+        if (atRest()) stop();
+      }
+    }
+
+    function wake() {
+      restFrames = 0;
+      if (visible && !running) start();
     }
 
     function start() {
@@ -630,6 +652,7 @@ export default function FooterSignature() {
       pointerX = e.clientX - rect.left;
       pointerY = e.clientY - rect.top;
       markInteracted();
+      wake();
     }
     function onPointerAway(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
@@ -640,6 +663,7 @@ export default function FooterSignature() {
     function onPointerDown(e: PointerEvent) {
       if (e.pointerType === "mouse") {
         mouseDown = true;
+        wake();
         return;
       }
       window.clearTimeout(touchHoldTimer);
@@ -649,6 +673,7 @@ export default function FooterSignature() {
       pointerY = e.clientY - rect.top;
       mouseDown = true;
       markInteracted();
+      wake();
     }
     function onPointerUp(e: PointerEvent) {
       if (e.pointerType === "mouse") {
@@ -671,6 +696,7 @@ export default function FooterSignature() {
         d.vy += amt * (0.75 + 0.25 * wave);
         d.vx += amt * 0.45 * wave;
       }
+      wake();
     }
 
     function onResize() {
@@ -724,6 +750,7 @@ export default function FooterSignature() {
         if (!reducedMotionQuery.matches) {
           explodeIn();
           draw();
+          wake();
         }
       },
       { rootMargin: "0px", threshold: 0.35 }
